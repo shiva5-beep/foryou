@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="Mr. Shiva" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f2e8ff;
+            --bg-alt: #fdf5ff;
+            --card: rgba(255, 255, 255, 0.95);
+            --text: #2f2b40;
+            --accent: #d63384;
+            --accent-soft: #f7c0dc;
+            --shadow: rgba(79, 60, 111, 0.15);
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: radial-gradient(circle at top left, #ffe6f8 0%, transparent 35%),
+                radial-gradient(circle at bottom right, #e3d4ff 0%, transparent 30%),
+                linear-gradient(180deg, var(--bg), var(--bg-alt));
+            color: var(--text);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card);
+            border: 1px solid rgba(214, 51, 132, 0.14);
+            border-radius: 28px;
+            box-shadow: 0 24px 80px var(--shadow);
+            padding: 40px 36px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 3rem;
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 0.02em;
+            color: #4c2f62;
+        }
+
+        p {
+            margin: 18px 0 28px;
+            line-height: 1.8;
+            color: #4a3d57;
+            font-size: 1.05rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #d63384, #7e4bcd);
+            border: none;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 18px 40px rgba(214, 51, 132, 0.18);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 22px 50px rgba(214, 51, 132, 0.22);
+        }
+
+        #message {
+            margin-top: 22px;
+            font-weight: 700;
+            color: #8b1a65;
+            font-size: 1.1rem;
+            min-height: 2.2em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Little Surprise for You bachhhuu</h1>
+        <p>Tap the button to reveal a sweet message and a little celebration.</p>
+        <button id="changeText">Reveal Surprise</button>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        const button = document.getElementById('changeText');
+        const message = document.getElementById('message');
+
+        const surprises = [
+            'You are the only one for me babe.',
+            'You make every day brighter. ❤️',
+            'Surprise! You are amazing, lovely, beautiful and appreciated.',
+            'A little reminder: your smile is my favoriteeeee thing.',
+            'Hope this brings you a moment of joy todayy ilyyysmmmm.'
+        ];
+
+        button.addEventListener('click', () => {
+            const index = Math.floor(Math.random() * surprises.length);
+            message.textContent = surprises[index];
+            message.style.color = '#d63384';
+            document.body.classList.add('surprise');
+        });
+    </script>
+</body>
+
+</html>
